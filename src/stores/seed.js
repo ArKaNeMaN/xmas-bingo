@@ -25,8 +25,8 @@ export const useSeedStore = defineStore('seed', () => {
         return hash;
     }
 
-    function shuffle(array) {
-        let s = hash(seed.value);
+    function shuffle(array, salt = '') {
+        let s = hash(seed.value + salt);
         let m = array.length, t, i;
 
         while (m) {
@@ -57,5 +57,9 @@ export const useSeedStore = defineStore('seed', () => {
         return sort(tracks.list, track => track.uuid);
     });
 
-    return {value, update, sortedTracks};
+    function tracksForSheet(sheetNumber) {
+        return shuffle([...tracks.list], `:sheet-${sheetNumber}`);
+    }
+
+    return {value, update, sortedTracks, tracksForSheet};
 });

@@ -13,6 +13,8 @@ import {computed, ref} from "vue";
 import {useTracksStore} from "@/stores/tracks.js";
 import {useSeedStore} from "@/stores/seed.js";
 import {ScrollArea} from "@/components/ui/scroll-area/index.js";
+import BingoPrintDialog from "@/components/print/BingoPrintDialog.vue";
+import {sheetGridSize, sheetCountLabel, trackCountLabel} from "@/lib/bingo-sheet.js";
 
 const usedButtons = useUsedButtonsStore();
 const tracks = useTracksStore();
@@ -134,6 +136,49 @@ function onImportFileChanged(e) {
 
 const isTracksExpanded = ref(false);
 const tracksListClasses = computed(() => isTracksExpanded.value ? 'h-120' : 'h-32');
+
+const printDialogOpen = ref(false);
+const printMode = ref('color');
+const printTrackCount = computed(() => seed.sortedTracks.length);
+const printTrackLabel = computed(() => trackCountLabel(printTrackCount.value));
+const printGridOverride = ref(null);
+const printGridDefault = computed(() => Math.max(1, sheetGridSize(printTrackCount.value) - 1));
+const printGridSize = computed({
+    get: () => {
+        const value = Number(printGridOverride.value);
+
+        return Number.isFinite(value) && value > 0
+            ? Math.min(20, Math.floor(value))
+            : printGridDefault.value;
+    },
+    set: (value) => {
+        const parsed = Number(value);
+
+        printGridOverride.value = Number.isFinite(parsed) && parsed > 0
+            ? Math.min(20, Math.floor(parsed))
+            : null;
+    },
+});
+const printCopiesInput = ref(1);
+const printCopies = computed({
+    get: () => {
+        const value = Number(printCopiesInput.value);
+
+        return Number.isFinite(value) ? Math.min(50, Math.max(1, Math.floor(value))) : 1;
+    },
+    set: (value) => {
+        printCopiesInput.value = Number(value);
+    },
+});
+const printSheetLabel = computed(() => sheetCountLabel(printCopies.value));
+
+function onOpenPrintDialog() {
+    if (printTrackCount.value === 0) {
+        return;
+    }
+
+    printDialogOpen.value = true;
+}
 </script>
 
 <template>
@@ -168,6 +213,56 @@ const tracksListClasses = computed(() => isTracksExpanded.value ? 'h-120' : 'h-3
                             Случайный
                         </Button>
                     </form>
+                </CardContent>
+            </Card>
+            <Card class="col-span-2">
+                <CardHeader>
+                    <CardTitle>Печать бланка</CardTitle>
+                    <CardDescription>
+                        Лист A5: квадратная сетка треков и правила игры. Размер сетки и количество листов задаются в окне печати.
+                        Если ячеек меньше, чем треков, на лист попадает случайная подборка. Порядок треков на каждом листе
+                        случайный и зависит от сида и номера листа.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                    <div class="flex flex-col gap-2">
+                        <span class="text-sm text-muted-foreground">Режим печати</span>
+                        <div class="flex flex-row gap-2">
+                            <Button
+                                type="button"
+                                :variant="printMode === 'color' ? 'default' : 'outline'"
+                                @click.prevent="printMode = 'color'"
+                            >
+                                Цветной
+                            </Button>
+                            <Button
+                                type="button"
+                                :variant="printMode === 'bw' ? 'default' : 'outline'"
+                                @click.prevent="printMode = 'bw'"
+                            >
+                                Чёрно-белый
+                            </Button>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-start gap-2 md:items-end">
+                        <p class="text-sm text-muted-foreground">
+                            <template v-if="printTrackCount > 0">
+                                Сетка {{ printGridSize }}×{{ printGridSize }} ·
+                                {{ printTrackCount }} {{ printTrackLabel }} ·
+                                {{ printCopies }} {{ printSheetLabel }}
+                            </template>
+                            <template v-else>
+                                Добавьте треки, чтобы напечатать бланк.
+                            </template>
+                        </p>
+                        <Button
+                            type="button"
+                            :disabled="printTrackCount === 0"
+                            @click.prevent="onOpenPrintDialog"
+                        >
+                            Печать бланка
+                        </Button>
+                    </div>
                 </CardContent>
             </Card>
             <Card class="col-span-2">
@@ -255,6 +350,13 @@ const tracksListClasses = computed(() => isTracksExpanded.value ? 'h-120' : 'h-3
             </Card>
         </div>
     </ScrollArea>
+
+    <BingoPrintDialog
+        v-model:open="printDialogOpen"
+        v-model:mode="printMode"
+        v-model:grid-size="printGridSize"
+        v-model:copies="printCopies"
+    />
 </template>
 
 <style scoped>
