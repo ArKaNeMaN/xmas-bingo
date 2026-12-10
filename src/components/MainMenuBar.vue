@@ -18,10 +18,6 @@ const items = [
         title: 'Настройки',
         route: '/settings',
     },
-    {
-        title: 'Демо',
-        route: '/demo',
-    },
 ];
 
 const router = useRouter();

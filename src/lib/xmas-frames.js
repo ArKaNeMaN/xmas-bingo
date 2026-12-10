@@ -54,16 +54,6 @@ function hashString(value) {
     return hash >>> 0;
 }
 
-export function frameForSeed(seed, index) {
-    const total = FRAME_VARIANTS.length;
-    // The first `total` indices cycle from a seed-based offset so every variant
-    // is guaranteed to appear in a short grid; later indices hash independently.
-    if (index < total) {
-        return FRAME_VARIANTS[(hashString(String(seed)) + index) % total].id;
-    }
-    return FRAME_VARIANTS[hashString(`${seed}:${index}`) % total].id;
-}
-
 export function frameForKey(seed, key) {
     return FRAME_VARIANTS[hashString(`${seed}:${key}`) % FRAME_VARIANTS.length].id;
 }

@@ -161,10 +161,6 @@
 }
 
 /* ---------- Scene background ---------- */
-.xmas-scene {
-    background: radial-gradient(120% 90% at 50% 0%, #111d38 0%, #0a1020 55%, #070a12 100%);
-}
-
 .xmas-game-scene {
     background: radial-gradient(
         120% 90% at 50% 0%,

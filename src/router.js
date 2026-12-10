@@ -2,7 +2,6 @@ import {createRouter, createWebHashHistory} from 'vue-router'
 
 import SettingsView from "@/views/SettingsView.vue";
 import GameView from "@/views/GameView.vue";
-import DemoView from "@/views/DemoView.vue";
 import {nextTick} from "vue";
 
 const routes = [
@@ -20,14 +19,6 @@ const routes = [
         name: 'settings',
         meta: {
             title: 'Настройки',
-        },
-    },
-    {
-        path: '/demo',
-        component: DemoView,
-        name: 'demo',
-        meta: {
-            title: 'Демо',
         },
     },
 ];
