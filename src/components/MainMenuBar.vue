@@ -7,6 +7,7 @@ import {
     navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu/index.js";
 import {useRouter} from "vue-router";
+import {cn} from "@/lib/utils";
 
 const items = [
     {
@@ -16,6 +17,10 @@ const items = [
     {
         title: 'Настройки',
         route: '/settings',
+    },
+    {
+        title: 'Демо',
+        route: '/demo',
     },
 ];
 
@@ -30,7 +35,15 @@ function navigateTo(route) {
     <NavigationMenu :viewport="false">
         <NavigationMenuList>
             <NavigationMenuItem v-for="item in items">
-                <NavigationMenuLink as-child :class="navigationMenuTriggerStyle()" :active="router.currentRoute.value.path === item.route">
+                <NavigationMenuLink
+                    as-child
+                    :class="cn(
+                        navigationMenuTriggerStyle(),
+                        'xmas-nav-link text-zinc-300 hover:text-white',
+                        router.currentRoute.value.path === item.route ? 'xmas-nav-link--active text-white' : '',
+                    )"
+                    :active="router.currentRoute.value.path === item.route"
+                >
                     <a
                         @click.prevent="navigateTo(item.route)"
                         :href="item.route"

@@ -1,0 +1,605 @@
+/* New Year demo visuals. Namespaced under .xmas- so the live game is untouched.
+   Artwork: with icons holiday (MIT), see assets/xmas/LICENSE-withicons.txt. */
+
+/* ---------- Button base ---------- */
+.xmas-btn {
+    --frame-color: #e2a93b;
+    --frame-glow: rgba(226, 169, 59, 0.45);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 5rem;
+    height: 5rem;
+    padding: 0;
+    border: 2px solid var(--frame-color);
+    border-radius: 0.625rem;
+    background: transparent;
+    color: #f8fafc;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    overflow: visible;
+    isolation: isolate;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 0 18px -7px var(--frame-glow);
+    transition: transform 180ms ease, filter 180ms ease, opacity 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.xmas-btn__fill {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: calc(0.625rem - 2px);
+    background:
+        radial-gradient(120% 100% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 62%),
+        #1b1f2b;
+    box-shadow:
+        inset 0 0 0 1px rgba(0, 0, 0, 0.6),
+        inset 0 0 18px -6px var(--frame-glow);
+}
+
+.xmas-btn__accent {
+    position: absolute;
+    z-index: 3;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+
+.xmas-btn__label {
+    position: relative;
+    z-index: 2;
+}
+
+@media (hover: hover) {
+    .xmas-btn:hover:not(.xmas-btn--used) {
+        transform: translateY(-1px);
+        filter: brightness(1.08);
+        box-shadow: 0 0 24px -4px var(--frame-glow);
+    }
+}
+
+.xmas-btn:focus-visible {
+    outline: 2px solid #fbbf24;
+    outline-offset: 3px;
+}
+
+.xmas-btn:active {
+    transform: scale(0.97);
+}
+
+.xmas-btn--used {
+    opacity: 0.5;
+    filter: grayscale(1);
+}
+
+.xmas-btn--used .xmas-btn__label {
+    color: #a1a1aa;
+}
+
+/* ---------- Button frames ---------- */
+.xmas-btn--bauble {
+    --frame-color: #e2a93b;
+    --frame-glow: rgba(226, 169, 59, 0.5);
+}
+
+.xmas-btn--bauble .xmas-btn__accent--one {
+    top: -13px;
+    left: 50%;
+    width: 30px;
+    transform: translateX(-50%);
+}
+
+.xmas-btn--snowflake {
+    --frame-color: #a5e4f5;
+    --frame-glow: rgba(165, 228, 245, 0.45);
+}
+
+.xmas-btn--snowflake .xmas-btn__accent--one {
+    top: -10px;
+    left: -10px;
+    width: 24px;
+}
+
+.xmas-btn--snowflake .xmas-btn__accent--two {
+    right: -9px;
+    bottom: -9px;
+    width: 15px;
+    opacity: 0.9;
+}
+
+.xmas-btn--candy {
+    --frame-color: #c8203a;
+    --frame-glow: rgba(200, 32, 58, 0.5);
+}
+
+.xmas-btn--candy .xmas-btn__accent--one {
+    top: -10px;
+    right: -10px;
+    width: 28px;
+    transform: rotate(14deg);
+}
+
+.xmas-btn--holly {
+    --frame-color: #2f8a5b;
+    --frame-glow: rgba(47, 138, 91, 0.45);
+}
+
+.xmas-btn--holly .xmas-btn__accent--one {
+    top: -13px;
+    left: 50%;
+    width: 32px;
+    transform: translateX(-50%) rotate(-3deg);
+}
+
+.xmas-btn--gift {
+    --frame-color: #e2a93b;
+    --frame-glow: rgba(226, 169, 59, 0.5);
+}
+
+.xmas-btn--gift .xmas-btn__accent--one {
+    top: -10px;
+    right: -10px;
+    width: 27px;
+}
+
+.xmas-btn--star {
+    --frame-color: #f4c24d;
+    --frame-glow: rgba(244, 194, 77, 0.6);
+}
+
+.xmas-btn--star .xmas-btn__accent--one {
+    top: -14px;
+    left: 50%;
+    width: 28px;
+    transform: translateX(-50%);
+}
+
+/* ---------- Scene background ---------- */
+.xmas-scene {
+    background: radial-gradient(120% 90% at 50% 0%, #111d38 0%, #0a1020 55%, #070a12 100%);
+}
+
+.xmas-game-scene {
+    background: radial-gradient(
+        120% 90% at 50% 0%,
+        rgba(17, 29, 56, 0.08) 0%,
+        rgba(10, 16, 32, 0.28) 55%,
+        rgba(7, 10, 18, 0.55) 100%
+    );
+}
+
+/* ---------- Garland ---------- */
+.xmas-garland {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    height: 68px;
+    pointer-events: none;
+}
+
+.xmas-garland__wire {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.xmas-garland__sprig {
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    transform: translate(-50%, -50%) rotate(var(--angle, 0deg));
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+}
+
+/* ---------- Hanging ornaments ---------- */
+.xmas-ornaments {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    height: 170px;
+    pointer-events: none;
+}
+
+.xmas-ornament {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: calc(var(--size, 32px) * -0.5);
+    transform-origin: top center;
+}
+
+.xmas-ornament__thread {
+    width: 1px;
+    background: linear-gradient(rgba(244, 194, 77, 0.75), rgba(244, 194, 77, 0.12));
+}
+
+.xmas-ornament__item {
+    display: block;
+    height: auto;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.38));
+}
+
+/* ---------- Snow drift ---------- */
+.xmas-snowdrift {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    height: 120px;
+    pointer-events: none;
+    filter: drop-shadow(0 -4px 14px rgba(186, 230, 253, 0.18));
+}
+
+.xmas-snowdrift svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.xmas-snowlip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    height: 44px;
+    pointer-events: none;
+    filter: drop-shadow(0 -3px 6px rgba(186, 230, 253, 0.25));
+}
+
+.xmas-snowlip svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ---------- Aurora ---------- */
+.xmas-aurora {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.xmas-aurora__band {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(42px);
+    opacity: 0.55;
+    will-change: transform;
+}
+
+.xmas-aurora__band--1 {
+    top: -12%;
+    left: -12%;
+    width: 72%;
+    height: 55%;
+    background: radial-gradient(circle, rgba(34, 197, 94, 0.55), transparent 70%);
+}
+
+.xmas-aurora__band--2 {
+    top: 8%;
+    right: -18%;
+    width: 68%;
+    height: 58%;
+    background: radial-gradient(circle, rgba(45, 212, 191, 0.5), transparent 70%);
+}
+
+.xmas-aurora__band--3 {
+    bottom: -22%;
+    left: 18%;
+    width: 82%;
+    height: 62%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.4), transparent 70%);
+}
+
+/* ---------- Gifts and tree ---------- */
+.xmas-gift-pile {
+    --pile-scale: 1;
+    position: absolute;
+    right: 20px;
+    bottom: 0;
+    z-index: 2;
+    width: calc(200px * var(--pile-scale));
+    height: calc(190px * var(--pile-scale));
+    pointer-events: none;
+}
+
+.xmas-gift-pile__item {
+    position: absolute;
+    right: calc(var(--x) * var(--pile-scale));
+    bottom: calc(var(--y) * var(--pile-scale));
+    width: calc(var(--w) * var(--pile-scale));
+    height: auto;
+    z-index: var(--z, 1);
+    pointer-events: none;
+    user-select: none;
+    filter: hue-rotate(var(--hue, 0deg)) saturate(1.15)
+        drop-shadow(0 10px 12px rgba(0, 0, 0, 0.38));
+    transform: rotate(var(--r, 0deg)) scaleX(var(--flip, 1));
+    transform-origin: bottom center;
+}
+
+.xmas-scatter {
+    --scatter-scale: 1;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.xmas-scatter__gift {
+    position: absolute;
+    bottom: calc(var(--y) * var(--scatter-scale));
+    width: calc(var(--w) * var(--scatter-scale));
+    height: auto;
+    z-index: var(--z, 0);
+    pointer-events: none;
+    user-select: none;
+    filter: hue-rotate(var(--hue, 0deg)) saturate(1.25)
+        drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
+    transform: rotate(var(--r, 0deg)) scaleX(var(--flip, 1));
+    transform-origin: bottom center;
+}
+
+.xmas-scatter__gift:nth-child(1) {
+    left: 48%;
+}
+
+.xmas-scatter__gift:nth-child(2) {
+    left: 38%;
+}
+
+.xmas-scatter__gift:nth-child(3) {
+    left: 52%;
+}
+
+.xmas-scatter__gift:nth-child(4) {
+    left: 60%;
+}
+
+@media (min-width: 641px) {
+    .xmas-scatter__gift:nth-child(1) {
+        left: 30%;
+    }
+
+    .xmas-scatter__gift:nth-child(2) {
+        left: 40%;
+    }
+
+    .xmas-scatter__gift:nth-child(3) {
+        left: 52%;
+    }
+
+    .xmas-scatter__gift:nth-child(4) {
+        left: 64%;
+    }
+}
+
+.xmas-tree {
+    position: absolute;
+    left: 28px;
+    bottom: 6px;
+    z-index: 1;
+    width: 260px;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 0 18px rgba(244, 194, 77, 0.14))
+        drop-shadow(0 16px 16px rgba(0, 0, 0, 0.45));
+    transform-origin: bottom center;
+}
+
+@media (max-width: 640px) {
+    .xmas-garland {
+        height: 56px;
+    }
+
+    .xmas-garland__sprig {
+        width: 38px;
+        height: 38px;
+    }
+
+    .xmas-ornaments {
+        height: 140px;
+    }
+
+    .xmas-snowdrift {
+        height: 92px;
+    }
+
+    .xmas-snowlip {
+        height: 34px;
+    }
+
+    .xmas-gift-pile {
+        --pile-scale: 0.62;
+        right: 12px;
+    }
+
+    .xmas-scatter {
+        --scatter-scale: 0.78;
+    }
+
+    .xmas-tree {
+        left: 14px;
+        bottom: 4px;
+        width: 160px;
+    }
+}
+
+/* ---------- Game scene sizing ---------- */
+.xmas-game-scene .xmas-tree {
+    width: 260px;
+}
+
+.xmas-game-scene .xmas-gift-pile {
+    --pile-scale: 1;
+}
+
+@media (max-width: 1279px) {
+    .xmas-game-scene .xmas-tree {
+        width: 220px;
+    }
+
+    .xmas-game-scene .xmas-gift-pile {
+        --pile-scale: 0.8;
+    }
+}
+
+@media (max-width: 1023px) {
+    .xmas-game-scene .xmas-tree {
+        width: 160px;
+    }
+
+    .xmas-game-scene .xmas-gift-pile {
+        --pile-scale: 0.68;
+    }
+}
+
+@media (max-width: 639px) {
+    .xmas-game-scene .xmas-tree {
+        width: 140px;
+    }
+
+    .xmas-game-scene .xmas-gift-pile {
+        --pile-scale: 0.62;
+    }
+}
+
+/* ---------- Motion (opt in only) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    .xmas-garland__sprig {
+        animation: xmas-sprig-twinkle 5.5s ease-in-out infinite;
+        animation-delay: var(--delay, 0s);
+    }
+
+    .xmas-ornament {
+        animation: xmas-sway 6s ease-in-out infinite;
+        animation-delay: var(--delay, 0s);
+    }
+
+    .xmas-aurora__band--1 {
+        animation: xmas-drift-a 22s ease-in-out infinite alternate;
+    }
+
+    .xmas-aurora__band--2 {
+        animation: xmas-drift-b 18s ease-in-out infinite alternate;
+    }
+
+    .xmas-aurora__band--3 {
+        animation: xmas-drift-c 26s ease-in-out infinite alternate;
+    }
+
+    .xmas-gift-pile {
+        animation: xmas-rise 650ms 80ms ease-out both;
+    }
+
+    .xmas-scatter__gift {
+        animation: xmas-fade 650ms ease-out both;
+        animation-delay: var(--delay, 0s);
+    }
+
+    .xmas-tree {
+        animation: xmas-rise 650ms 120ms ease-out both;
+    }
+}
+
+@keyframes xmas-sprig-twinkle {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.72;
+    }
+}
+
+@keyframes xmas-sway {
+    0%,
+    100% {
+        transform: rotate(-2.4deg);
+    }
+    50% {
+        transform: rotate(2.4deg);
+    }
+}
+
+@keyframes xmas-drift-a {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        transform: translate3d(12%, 8%, 0) scale(1.12);
+    }
+}
+
+@keyframes xmas-drift-b {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1.05);
+    }
+    100% {
+        transform: translate3d(-10%, 10%, 0) scale(0.95);
+    }
+}
+
+@keyframes xmas-drift-c {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        transform: translate3d(-8%, -10%, 0) scale(1.1);
+    }
+}
+
+@keyframes xmas-rise {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes xmas-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.xmas-nav-link {
+    background-color: transparent !important;
+}
+
+.xmas-nav-link:hover,
+.xmas-nav-link:focus-visible {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.xmas-nav-link--active {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.xmas-nav-link--active:hover,
+.xmas-nav-link--active:focus-visible {
+    background-color: rgba(255, 255, 255, 0.16) !important;
+}

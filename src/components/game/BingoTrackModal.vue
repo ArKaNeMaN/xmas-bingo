@@ -39,7 +39,7 @@ onUnmounted(() => {
 
 <template>
     <teleport to="body" v-if="open">
-        <div class="fixed inset-0">
+        <div class="fixed inset-0 z-50">
             <div class="bg-black/70 w-full h-full relative">
                 <a
                     class="cursor-pointer w-1/12 aspect-square right-0 top-0 absolute text-zinc-400 flex justify-center"
