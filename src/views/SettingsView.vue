@@ -15,6 +15,7 @@ import {useSeedStore} from "@/stores/seed.js";
 import {ScrollArea} from "@/components/ui/scroll-area/index.js";
 import BingoPrintDialog from "@/components/print/BingoPrintDialog.vue";
 import {sheetGridSize, sheetCountLabel, trackCountLabel} from "@/lib/bingo-sheet.js";
+import {isValidYoutubeUrl} from "@/lib/youtube.js";
 
 const usedButtons = useUsedButtonsStore();
 const tracks = useTracksStore();
@@ -51,8 +52,8 @@ function onAddTrack() {
         return;
     }
 
-    if (!newTrackUrl.value.toString().startsWith('https://www.youtube.com/watch?v=')) {
-        alert('Ссылка должна быть на видео на YouTube формата https://www.youtube.com/watch?v=VIDEO_ID');
+    if (!isValidYoutubeUrl(newTrackUrl.value)) {
+        alert('Ссылка должна быть на видео на YouTube: https://www.youtube.com/watch?v=VIDEO_ID, https://youtu.be/VIDEO_ID, короткие ссылки Shorts и ссылки с таймкодом (t=90 или t=1m30s).');
         return;
     }
 
@@ -305,8 +306,9 @@ function onOpenPrintDialog() {
                 <CardHeader>
                     <CardTitle>Добавить трек</CardTitle>
                     <CardDescription>
-                        Ссылка должна быть на видео на YouTube формата
-                        https://www.youtube.com/watch?v=VIDEO_ID
+                        Ссылка должна быть на видео на YouTube: https://www.youtube.com/watch?v=VIDEO_ID,
+                        https://youtu.be/VIDEO_ID, Shorts и ссылки с таймкодом (t=90 или t=1m30s).
+                        Параметр si из кнопки «Поделиться» игнорируется.
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
