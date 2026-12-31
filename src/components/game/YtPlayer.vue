@@ -41,6 +41,8 @@ onUnmounted(function () {
             type="text/html"
             :src="embedUrl"
             ref="frameEl"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen
         ></iframe>
     </div>
 </template>

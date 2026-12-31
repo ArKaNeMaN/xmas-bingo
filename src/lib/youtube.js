@@ -77,6 +77,7 @@ export function buildYoutubeEmbedUrl(rawUrl) {
 
     const params = new URLSearchParams({
         autoplay: '1',
+        playsinline: '1',
         fs: '0',
         disablekb: '0',
         rel: '0',
